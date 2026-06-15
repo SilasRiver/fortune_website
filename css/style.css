@@ -1212,6 +1212,44 @@ body {
   line-height: 1.5;
 }
 
+/* 详细总结 */
+.summary-section {
+  background: linear-gradient(135deg, var(--light-cream) 0%, var(--cream) 100%);
+  border: 2px solid var(--gold-color);
+}
+
+.summary-content {
+  padding: var(--spacing-md);
+}
+
+.summary-block {
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--gold-color);
+}
+
+.summary-title {
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+  color: var(--primary-color);
+  margin-bottom: var(--spacing-sm);
+  padding-bottom: var(--spacing-xs);
+  border-bottom: 1px dashed var(--gold-light);
+}
+
+.summary-text {
+  font-size: 1rem;
+  color: var(--gray);
+  line-height: 2;
+  text-align: justify;
+}
+
+.summary-text br {
+  margin-bottom: var(--spacing-xs);
+}
+
 /* 响应式调整 */
 @media (max-width: 768px) {
   .bazhu-container {
@@ -1225,6 +1263,15 @@ body {
   .marriage-content,
   .health-content {
     grid-template-columns: 1fr;
+  }
+
+  .summary-title {
+    font-size: 1.1rem;
+  }
+
+  .summary-text {
+    font-size: 0.95rem;
+    line-height: 1.8;
   }
 }
 

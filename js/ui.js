@@ -192,6 +192,9 @@ class UIManager {
     // 更新开运建议
     this.updateAdviceDisplay();
 
+    // 更新详细总结
+    this.updateSummaryDisplay();
+
     // 更新用户信息
     this.updateUserInfo();
 
@@ -641,6 +644,36 @@ class UIManager {
           <p>${advice.content}</p>
         </div>
       `).join('');
+    }
+  }
+
+  /**
+   * 更新详细总结显示
+   */
+  updateSummaryDisplay() {
+    const container = document.getElementById('summary-content');
+
+    if (container) {
+      // 生成详细总结
+      const summaryText = fortuneSummary.generate(this.currentData);
+
+      // 将文本转换为 HTML 格式
+      const summaryHtml = summaryText.split('\n\n').map(section => {
+        if (section.startsWith('【') && section.includes('】')) {
+          const titleEnd = section.indexOf('】') + 1;
+          const title = section.substring(0, titleEnd);
+          const content = section.substring(titleEnd).trim();
+          return `<div class="summary-block">
+            <h4 class="summary-title">${title}</h4>
+            <div class="summary-text">${content.replace(/\n/g, '<br>')}</div>
+          </div>`;
+        }
+        return `<div class="summary-block">
+          <div class="summary-text">${section.replace(/\n/g, '<br>')}</div>
+        </div>`;
+      }).join('');
+
+      container.innerHTML = summaryHtml;
     }
   }
 
