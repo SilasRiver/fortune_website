@@ -1,0 +1,876 @@
+/* ============================================
+   梅花易数算命网站 - 主样式文件
+   ============================================ */
+
+/* CSS 变量定义 */
+:root {
+  /* 主色调 */
+  --primary-color: #c41a16;
+  --primary-dark: #8b0000;
+  --primary-light: #e63946;
+
+  /* 金色系 */
+  --gold-color: #d4a843;
+  --gold-light: #f0d68a;
+  --gold-dark: #b8860b;
+
+  /* 中性色 */
+  --black: #1a1a1a;
+  --dark-gray: #2c2c2c;
+  --gray: #666666;
+  --light-gray: #999999;
+  --white: #ffffff;
+  --cream: #f5f0e5;
+  --light-cream: #faf7f0;
+
+  /* 点缀色 */
+  --green: #4a8c6f;
+  --purple: #6b4c9a;
+  --blue: #2c6fbb;
+
+  /* 背景色 */
+  --bg-gradient: linear-gradient(135deg, #1a0a0a 0%, #2c1810 50%, #1a0a0a 100%);
+  --card-bg: rgba(255, 255, 255, 0.95);
+
+  /* 字体 */
+  --font-title: 'ZCOOL XiaoWei', '华文行楷', 'STXingkai', cursive;
+  --font-body: 'Noto Serif SC', '思源宋体', 'Source Han Serif SC', serif;
+  --font-sans: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  /* 间距 */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+
+  /* 圆角 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* 阴影 */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+  --shadow-xl: 0 12px 48px rgba(0, 0, 0, 0.25);
+
+  /* 过渡 */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* 基础重置 */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-gradient);
+  color: var(--black);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* 加载动画 */
+.loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loading.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loading-content {
+  text-align: center;
+}
+
+.yin-yang {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--black) 50%, var(--white) 50%);
+  position: relative;
+  animation: rotate 2s linear infinite;
+}
+
+.yin-yang::before,
+.yin-yang::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.yin-yang::before {
+  left: 20px;
+  background: var(--white);
+}
+
+.yin-yang::after {
+  right: 20px;
+  background: var(--black);
+}
+
+.loading-text {
+  color: var(--gold-color);
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  margin-top: var(--spacing-md);
+}
+
+/* 主容器 */
+.container {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景装饰 */
+.bg-decoration {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  filter: blur(40px);
+}
+
+.cloud-1 {
+  width: 300px;
+  height: 300px;
+  top: -100px;
+  right: -100px;
+  animation: float 20s ease-in-out infinite;
+}
+
+.cloud-2 {
+  width: 200px;
+  height: 200px;
+  bottom: 100px;
+  left: -50px;
+  animation: float 15s ease-in-out infinite reverse;
+}
+
+.cloud-3 {
+  width: 250px;
+  height: 250px;
+  top: 50%;
+  right: 10%;
+  animation: float 18s ease-in-out infinite 2s;
+}
+
+/* 区块通用样式 */
+.section {
+  position: relative;
+  z-index: 1;
+  padding: var(--spacing-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   首页样式
+   ============================================ */
+
+.input-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg);
+}
+
+/* 头部 */
+.header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.logo {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-sm);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.title {
+  font-family: var(--font-title);
+  font-size: 3.5rem;
+  color: var(--gold-color);
+  text-shadow: 0 2px 10px rgba(212, 168, 67, 0.5);
+  margin-bottom: var(--spacing-xs);
+  letter-spacing: 0.3em;
+}
+
+.subtitle {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  color: var(--gold-light);
+  letter-spacing: 0.5em;
+  opacity: 0.9;
+}
+
+/* 表单样式 */
+.fortune-form {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 168, 67, 0.3);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  width: 100%;
+  max-width: 480px;
+  box-shadow: var(--shadow-xl);
+}
+
+.form-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-xs);
+  color: var(--gold-light);
+  font-size: 0.95rem;
+}
+
+.label-icon {
+  font-size: 1.2rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(212, 168, 67, 0.3);
+  border-radius: var(--radius-md);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: var(--transition-normal);
+}
+
+.form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--gold-color);
+  box-shadow: 0 0 20px rgba(212, 168, 67, 0.3);
+}
+
+.form-group select option {
+  background: var(--dark-gray);
+  color: var(--white);
+}
+
+/* 提交按钮 */
+.submit-btn {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--white);
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  transition: var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(196, 26, 22, 0.4);
+}
+
+.submit-btn:hover::before {
+  left: 100%;
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  transition: transform var(--transition-normal);
+}
+
+.submit-btn:hover .btn-icon {
+  transform: translateX(5px);
+}
+
+/* 底部文字 */
+.footer-text {
+  margin-top: var(--spacing-xl);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   结果页样式
+   ============================================ */
+
+.result-section {
+  padding: var(--spacing-lg) var(--spacing-md);
+  padding-bottom: 100px;
+}
+
+/* 返回按钮 */
+.back-btn {
+  position: fixed;
+  top: var(--spacing-lg);
+  left: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-md);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 168, 67, 0.3);
+  border-radius: var(--radius-xl);
+  color: var(--gold-light);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition-normal);
+  z-index: 100;
+}
+
+.back-btn:hover {
+  background: rgba(212, 168, 67, 0.2);
+  border-color: var(--gold-color);
+}
+
+/* 用户信息 */
+.user-info {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  padding-top: var(--spacing-xl);
+}
+
+.result-name {
+  font-family: var(--font-title);
+  font-size: 2.5rem;
+  color: var(--gold-color);
+  margin-bottom: var(--spacing-xs);
+}
+
+.result-birthday {
+  color: var(--gold-light);
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+/* 区块标题 */
+.section-title {
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  color: var(--gold-color);
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+}
+
+.title-decoration {
+  color: var(--primary-color);
+  font-size: 0.8em;
+}
+
+/* 卦象区域 */
+.gua-section {
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.gua-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+}
+
+.gua-card {
+  text-align: center;
+  padding: var(--spacing-lg);
+  background: linear-gradient(135deg, var(--light-cream) 0%, var(--cream) 100%);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--gold-light);
+}
+
+.gua-card h4 {
+  font-family: var(--font-title);
+  color: var(--primary-color);
+  font-size: 1.1rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.gua-symbol {
+  font-size: 4rem;
+  margin: var(--spacing-md) 0;
+  line-height: 1;
+}
+
+.gua-name {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  color: var(--black);
+  margin-bottom: var(--spacing-xs);
+}
+
+.gua-desc {
+  font-size: 0.9rem;
+  color: var(--gray);
+  line-height: 1.6;
+}
+
+/* 动爻显示 */
+.line-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: var(--spacing-md) 0;
+}
+
+.line-segment {
+  width: 60px;
+  height: 6px;
+  background: var(--dark-gray);
+  border-radius: 3px;
+}
+
+.line-segment.broken {
+  background: transparent;
+  position: relative;
+}
+
+.line-segment.broken::before,
+.line-segment.broken::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 6px;
+  background: var(--dark-gray);
+  border-radius: 3px;
+  top: 0;
+}
+
+.line-segment.broken::before {
+  left: 0;
+}
+
+.line-segment.broken::after {
+  right: 0;
+}
+
+.line-segment.moving {
+  background: var(--primary-color);
+  box-shadow: 0 0 10px rgba(196, 26, 22, 0.5);
+}
+
+.line-segment.moving.broken::before,
+.line-segment.moving.broken::after {
+  background: var(--primary-color);
+}
+
+/* 五行分析 */
+.wuxing-section {
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.wuxing-container {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--spacing-xl);
+  align-items: center;
+}
+
+.wuxing-chart {
+  display: flex;
+  justify-content: center;
+}
+
+#wuxing-canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+.wuxing-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.wuxing-bar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.wuxing-label {
+  width: 60px;
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  color: var(--black);
+}
+
+.wuxing-bar {
+  flex: 1;
+  height: 24px;
+  background: var(--light-gray);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.wuxing-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-sm);
+  transition: width 1s ease;
+}
+
+.wuxing-bar-fill.jin { background: linear-gradient(90deg, #d4a843, #f0d68a); }
+.wuxing-bar-fill.mu { background: linear-gradient(90deg, #4a8c6f, #6bc49a); }
+.wuxing-bar-fill.shui { background: linear-gradient(90deg, #2c6fbb, #5a9fd4); }
+.wuxing-bar-fill.huo { background: linear-gradient(90deg, #c41a16, #e63946); }
+.wuxing-bar-fill.tu { background: linear-gradient(90deg, #8b7355, #b8a088); }
+
+.wuxing-bar-value {
+  width: 40px;
+  text-align: right;
+  font-size: 0.9rem;
+  color: var(--gray);
+}
+
+.wuxing-analysis {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background: var(--light-cream);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--gold-color);
+}
+
+.wuxing-analysis p {
+  color: var(--gray);
+  line-height: 1.8;
+}
+
+/* 性格分析 */
+.personality-section {
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.personality-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.personality-card {
+  padding: var(--spacing-lg);
+  background: linear-gradient(135deg, var(--light-cream) 0%, var(--cream) 100%);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gold-light);
+}
+
+.personality-card h4 {
+  font-family: var(--font-title);
+  color: var(--primary-color);
+  margin-bottom: var(--spacing-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.personality-card p {
+  color: var(--gray);
+  line-height: 1.8;
+}
+
+/* 运势分析 */
+.fortune-section {
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.fortune-tabs {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: var(--spacing-xs) var(--spacing-lg);
+  background: transparent;
+  border: 2px solid var(--gold-light);
+  border-radius: var(--radius-xl);
+  color: var(--gray);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.tab-btn:hover {
+  border-color: var(--gold-color);
+  color: var(--gold-color);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  border-color: var(--primary-color);
+  color: var(--white);
+}
+
+.fortune-content {
+  padding: var(--spacing-lg);
+  background: var(--light-cream);
+  border-radius: var(--radius-lg);
+  min-height: 200px;
+}
+
+.fortune-content h4 {
+  font-family: var(--font-title);
+  color: var(--primary-color);
+  margin-bottom: var(--spacing-sm);
+}
+
+.fortune-content p {
+  color: var(--gray);
+  line-height: 1.8;
+  margin-bottom: var(--spacing-sm);
+}
+
+/* 逐年运势 */
+.yearly-fortune-section {
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.yearly-container {
+  overflow-x: auto;
+}
+
+.yearly-chart-container {
+  min-width: 800px;
+  margin-bottom: var(--spacing-lg);
+}
+
+#yearly-canvas {
+  width: 100%;
+  height: auto;
+}
+
+.yearly-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.yearly-card {
+  padding: var(--spacing-md);
+  background: var(--light-cream);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--gold-color);
+}
+
+.yearly-card.year-excellent {
+  border-left-color: #4a8c6f;
+}
+
+.yearly-card.year-good {
+  border-left-color: var(--gold-color);
+}
+
+.yearly-card.year-normal {
+  border-left-color: var(--blue);
+}
+
+.yearly-card.year-bad {
+  border-left-color: var(--primary-color);
+}
+
+.yearly-year {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  color: var(--black);
+  margin-bottom: var(--spacing-xs);
+}
+
+.yearly-level {
+  font-size: 0.85rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  margin-bottom: var(--spacing-xs);
+}
+
+.yearly-level.excellent {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.yearly-level.good {
+  background: #fff8e1;
+  color: #f57f17;
+}
+
+.yearly-level.normal {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.yearly-level.bad {
+  background: #fce4ec;
+  color: #c62828;
+}
+
+.yearly-desc {
+  font-size: 0.85rem;
+  color: var(--gray);
+  line-height: 1.5;
+}
+
+/* 建议区域 */
+.advice-section {
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.advice-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.advice-card {
+  padding: var(--spacing-lg);
+  background: linear-gradient(135deg, var(--light-cream) 0%, var(--cream) 100%);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gold-light);
+  text-align: center;
+}
+
+.advice-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.advice-card h4 {
+  font-family: var(--font-title);
+  color: var(--primary-color);
+  margin-bottom: var(--spacing-sm);
+}
+
+.advice-card p {
+  color: var(--gray);
+  line-height: 1.8;
+}
+
+/* 底部 */
+.result-footer {
+  text-align: center;
+  padding: var(--spacing-xl) 0;
+  color: var(--gold-light);
+  font-size: 0.9rem;
+}
+
+.share-btn {
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-xs) var(--spacing-lg);
+  background: linear-gradient(135deg, var(--gold-color) 0%, var(--gold-dark) 100%);
+  border: none;
+  border-radius: var(--radius-xl);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.share-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212, 168, 67, 0.4);
+}

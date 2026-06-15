@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>梅花易数 · 命理测算</title>
+
+  <!-- Google Fonts - 中文字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+
+  <!-- 样式文件 -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☯</text></svg>">
+</head>
+<body>
+  <!-- 加载动画 -->
+  <div id="loading" class="loading">
+    <div class="loading-content">
+      <div class="yin-yang"></div>
+      <p class="loading-text">正在为您准备命理分析...</p>
+    </div>
+  </div>
+
+  <!-- 主容器 -->
+  <div class="container">
+    <!-- 背景装饰 -->
+    <div class="bg-decoration">
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="cloud cloud-3"></div>
+    </div>
+
+    <!-- 首页 - 输入表单 -->
+    <section id="input-section" class="section input-section">
+      <div class="header">
+        <div class="logo">☯</div>
+        <h1 class="title">梅花易数</h1>
+        <p class="subtitle">命理测算 · 知命改运</p>
+      </div>
+
+      <form id="fortune-form" class="fortune-form">
+        <!-- 姓名输入 -->
+        <div class="form-group">
+          <label for="name">
+            <span class="label-icon">👤</span>
+            <span class="label-text">您的姓名</span>
+          </label>
+          <input type="text" id="name" name="name" placeholder="请输入您的姓名" required>
+        </div>
+
+        <!-- 出生日期 -->
+        <div class="form-group">
+          <label for="birthday">
+            <span class="label-icon">📅</span>
+            <span class="label-text">出生日期（公历）</span>
+          </label>
+          <input type="date" id="birthday" name="birthday" required>
+        </div>
+
+        <!-- 出生时辰 -->
+        <div class="form-group">
+          <label for="birthtime">
+            <span class="label-icon">⏰</span>
+            <span class="label-text">出生时辰</span>
+          </label>
+          <select id="birthtime" name="birthtime" required>
+            <option value="">请选择出生时辰</option>
+            <option value="23-1">子时 (23:00-01:00)</option>
+            <option value="1-3">丑时 (01:00-03:00)</option>
+            <option value="3-5">寅时 (03:00-05:00)</option>
+            <option value="5-7">卯时 (05:00-07:00)</option>
+            <option value="7-9">辰时 (07:00-09:00)</option>
+            <option value="9-11">巳时 (09:00-11:00)</option>
+            <option value="11-13">午时 (11:00-13:00)</option>
+            <option value="13-15">未时 (13:00-15:00)</option>
+            <option value="15-17">申时 (15:00-17:00)</option>
+            <option value="17-19">酉时 (17:00-19:00)</option>
+            <option value="19-21">戌时 (19:00-21:00)</option>
+            <option value="21-23">亥时 (21:00-23:00)</option>
+          </select>
+        </div>
+
+        <!-- 提交按钮 -->
+        <button type="submit" class="submit-btn">
+          <span class="btn-text">开始测算</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </form>
+
+      <div class="footer-text">
+        <p>☯ 梅花易数，源于宋代邵雍，以数起卦，以卦断事 ☯</p>
+      </div>
+    </section>
+
+    <!-- 结果页 - 命理分析 -->
+    <section id="result-section" class="section result-section" style="display: none;">
+      <!-- 返回按钮 -->
+      <button id="back-btn" class="back-btn">
+        <span>←</span>
+        <span>重新测算</span>
+      </button>
+
+      <!-- 用户信息 -->
+      <div class="user-info">
+        <h2 id="result-name" class="result-name"></h2>
+        <p id="result-birthday" class="result-birthday"></p>
+      </div>
+
+      <!-- 卦象展示 -->
+      <div class="gua-section">
+        <h3 class="section-title">
+          <span class="title-decoration">◆</span>
+          卦象分析
+          <span class="title-decoration">◆</span>
+        </h3>
+        <div class="gua-container">
+          <div class="gua-card main-gua">
+            <h4>本命卦</h4>
+            <div id="ben-gua" class="gua-symbol"></div>
+            <p id="ben-gua-name" class="gua-name"></p>
+            <p id="ben-gua-desc" class="gua-desc"></p>
+          </div>
+          <div class="gua-card moving-line">
+            <h4>动爻</h4>
+            <div id="moving-line" class="line-display"></div>
+            <p id="moving-desc" class="moving-desc"></p>
+          </div>
+          <div class="gua-card bian-gua">
+            <h4>变卦</h4>
+            <div id="bian-gua" class="gua-symbol"></div>
+            <p id="bian-gua-name" class="gua-name"></p>
+            <p id="bian-gua-desc" class="gua-desc"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 五行分析 -->
+      <div class="wuxing-section">
+        <h3 class="section-title">
+          <span class="title-decoration">◆</span>
+          五行属性
+          <span class="title-decoration">◆</span>
+        </h3>
+        <div class="wuxing-container">
+          <div class="wuxing-chart">
+            <canvas id="wuxing-canvas" width="300" height="300"></canvas>
+          </div>
+          <div class="wuxing-details">
+            <div id="wuxing-bars" class="wuxing-bars"></div>
+            <div id="wuxing-analysis" class="wuxing-analysis"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 性格分析 -->
+      <div class="personality-section">
+        <h3 class="section-title">
+          <span class="title-decoration">◆</span>
+          性格特质
+          <span class="title-decoration">◆</span>
+        </h3>
+        <div id="personality-content" class="personality-content"></div>
+      </div>
+
+      <!-- 运势分析 -->
+      <div class="fortune-section">
+        <h3 class="section-title">
+          <span class="title-decoration">◆</span>
+          运势分析
+          <span class="title-decoration">◆</span>
+        </h3>
+        <div class="fortune-tabs">
+          <button class="tab-btn active" data-tab="career">事业</button>
+          <button class="tab-btn" data-tab="wealth">财运</button>
+          <button class="tab-btn" data-tab="love">感情</button>
+          <button class="tab-btn" data-tab="health">健康</button>
+        </div>
+        <div id="fortune-content" class="fortune-content"></div>
+      </div>
+
+      <!-- 逐年运势 -->
+      <div class="yearly-fortune-section">
+        <h3 class="section-title">
+          <span class="title-decoration">◆</span>
+          逐年运势
+          <span class="title-decoration">◆</span>
+        </h3>
+        <div class="yearly-container">
+          <div class="yearly-chart-container">
+            <canvas id="yearly-canvas" width="800" height="300"></canvas>
+          </div>
+          <div id="yearly-details" class="yearly-details"></div>
+        </div>
+      </div>
+
+      <!-- 建议 -->
+      <div class="advice-section">
+        <h3 class="section-title">
+          <span class="title-decoration">◆</span>
+          开运建议
+          <span class="title-decoration">◆</span>
+        </h3>
+        <div id="advice-content" class="advice-content"></div>
+      </div>
+
+      <!-- 底部 -->
+      <div class="result-footer">
+        <p>命由天定，运由己生 | 知命方能改运</p>
+        <button id="share-btn" class="share-btn">分享结果</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- JavaScript 文件 -->
+  <script src="js/calculator.js"></script>
+  <script src="js/fortune.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
