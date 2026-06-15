@@ -112,8 +112,40 @@
         <p id="result-birthday" class="result-birthday"></p>
       </div>
 
+      <!-- 四柱八字 -->
+      <div class="section-card">
+        <h3 class="section-title">
+          <span class="title-decoration">◆</span>
+          四柱八字
+          <span class="title-decoration">◆</span>
+        </h3>
+        <div class="bazhu-container">
+          <div class="bazhu-item">
+            <div class="bazhu-label">年柱</div>
+            <div id="year-ganzhi" class="bazhu-value"></div>
+            <div id="year-element" class="bazhu-element"></div>
+          </div>
+          <div class="bazhu-item">
+            <div class="bazhu-label">月柱</div>
+            <div id="month-ganzhi" class="bazhu-value"></div>
+            <div id="month-element" class="bazhu-element"></div>
+          </div>
+          <div class="bazhu-item">
+            <div class="bazhu-label">日柱</div>
+            <div id="day-ganzhi" class="bazhu-value"></div>
+            <div id="day-element" class="bazhu-element"></div>
+          </div>
+          <div class="bazhu-item">
+            <div class="bazhu-label">时柱</div>
+            <div id="hour-ganzhi" class="bazhu-value"></div>
+            <div id="hour-element" class="bazhu-element"></div>
+          </div>
+        </div>
+        <div id="nayin-content" class="nayin-content"></div>
+      </div>
+
       <!-- 卦象展示 -->
-      <div class="gua-section">
+      <div class="section-card">
         <h3 class="section-title">
           <span class="title-decoration">◆</span>
           卦象分析
@@ -124,7 +156,8 @@
             <h4>本命卦</h4>
             <div id="ben-gua" class="gua-symbol"></div>
             <p id="ben-gua-name" class="gua-name"></p>
-            <p id="ben-gua-desc" class="gua-desc"></p>
+            <p id="ben-gua-ci" class="gua-ci"></p>
+            <p id="ben-gua-xiang" class="gua-xiang"></p>
           </div>
           <div class="gua-card moving-line">
             <h4>动爻</h4>
@@ -135,13 +168,15 @@
             <h4>变卦</h4>
             <div id="bian-gua" class="gua-symbol"></div>
             <p id="bian-gua-name" class="gua-name"></p>
-            <p id="bian-gua-desc" class="gua-desc"></p>
+            <p id="bian-gua-ci" class="gua-ci"></p>
+            <p id="bian-gua-xiang" class="gua-xiang"></p>
           </div>
         </div>
+        <div id="gua-detail" class="gua-detail"></div>
       </div>
 
       <!-- 五行分析 -->
-      <div class="wuxing-section">
+      <div class="section-card">
         <h3 class="section-title">
           <span class="title-decoration">◆</span>
           五行属性
@@ -156,10 +191,11 @@
             <div id="wuxing-analysis" class="wuxing-analysis"></div>
           </div>
         </div>
+        <div id="wuxing-advice" class="wuxing-advice"></div>
       </div>
 
       <!-- 性格分析 -->
-      <div class="personality-section">
+      <div class="section-card">
         <h3 class="section-title">
           <span class="title-decoration">◆</span>
           性格特质
@@ -169,7 +205,7 @@
       </div>
 
       <!-- 运势分析 -->
-      <div class="fortune-section">
+      <div class="section-card">
         <h3 class="section-title">
           <span class="title-decoration">◆</span>
           运势分析
@@ -184,8 +220,39 @@
         <div id="fortune-content" class="fortune-content"></div>
       </div>
 
+      <!-- 幸运指南 -->
+      <div class="section-card">
+        <h3 class="section-title">
+          <span class="title-decoration">◆</span>
+          幸运指南
+          <span class="title-decoration">◆</span>
+        </h3>
+        <div class="lucky-container">
+          <div class="lucky-item">
+            <div class="lucky-icon">🧭</div>
+            <div class="lucky-label">吉方</div>
+            <div id="lucky-direction" class="lucky-value"></div>
+          </div>
+          <div class="lucky-item">
+            <div class="lucky-icon">🔢</div>
+            <div class="lucky-label">吉数</div>
+            <div id="lucky-number" class="lucky-value"></div>
+          </div>
+          <div class="lucky-item">
+            <div class="lucky-icon">🎨</div>
+            <div class="lucky-label">吉色</div>
+            <div id="lucky-color" class="lucky-value"></div>
+          </div>
+          <div class="lucky-item">
+            <div class="lucky-icon">🍽️</div>
+            <div class="lucky-label">吉味</div>
+            <div id="lucky-taste" class="lucky-value"></div>
+          </div>
+        </div>
+      </div>
+
       <!-- 逐年运势 -->
-      <div class="yearly-fortune-section">
+      <div class="section-card">
         <h3 class="section-title">
           <span class="title-decoration">◆</span>
           逐年运势
@@ -199,8 +266,28 @@
         </div>
       </div>
 
-      <!-- 建议 -->
-      <div class="advice-section">
+      <!-- 婚姻配对 -->
+      <div class="section-card">
+        <h3 class="section-title">
+          <span class="title-decoration">◆</span>
+          婚姻配对
+          <span class="title-decoration">◆</span>
+        </h3>
+        <div id="marriage-content" class="marriage-content"></div>
+      </div>
+
+      <!-- 健康养生 -->
+      <div class="section-card">
+        <h3 class="section-title">
+          <span class="title-decoration">◆</span>
+          健康养生
+          <span class="title-decoration">◆</span>
+        </h3>
+        <div id="health-content" class="health-content"></div>
+      </div>
+
+      <!-- 开运建议 -->
+      <div class="section-card">
         <h3 class="section-title">
           <span class="title-decoration">◆</span>
           开运建议
@@ -218,6 +305,7 @@
   </div>
 
   <!-- JavaScript 文件 -->
+  <script src="js/data.js"></script>
   <script src="js/calculator.js"></script>
   <script src="js/fortune.js"></script>
   <script src="js/ui.js"></script>

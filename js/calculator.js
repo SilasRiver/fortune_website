@@ -477,32 +477,38 @@ function calculateYearlyFortune(birthYear, benGua) {
 }
 
 /**
- * 获取运势描述
+ * 获取运势描述（详细版）
  * @param {string} level - 运势等级
  * @param {string} ganZhi - 干支
  * @returns {string} - 运势描述
  */
 function getFortuneDescription(level, ganZhi) {
+  const gan = ganZhi[0];
+  const zhi = ganZhi[1];
+  const ganElement = TIAN_GAN_WU_XING[gan];
+  const zhiElement = DI_ZHI_WU_XING[zhi];
+  const animal = DI_ZHI_DETAIL[zhi] ? DI_ZHI_DETAIL[zhi].animal : '';
+
   const descriptions = {
     'excellent': [
-      `${ganZhi}年运势极佳，贵人相助，万事如意`,
-      `流年${ganZhi}大吉大利，事业有成，财源广进`,
-      `${ganZhi}年鸿运当头，把握机遇，前程似锦`
+      `${ganZhi}年（${animal}年）运势极佳，天干${gan}属${ganElement}，地支${zhi}属${zhiElement}，五行相生相助。此年贵人运旺盛，事业上容易得到提拔和重用，财运亨通，正财偏财皆有收获。感情方面桃花运旺，单身者有望脱单，已婚者感情甜蜜。健康状况良好，精力充沛。`,
+      `流年${ganZhi}大吉大利，${animal}年行大运。天干${gan}主外，地支${zhi}主内，内外和谐，诸事顺遂。事业上有突破性进展，可大胆进取。投资理财收益丰厚，适合置业或扩大经营。人际关系融洽，社交活动频繁，结识贵人。`,
+      `${ganZhi}年鸿运当头，${animal}年逢吉星高照。五行${ganElement}${zhiElement}相得益彰，运势如日中天。工作上表现出色，有望升职加薪。创业人士可把握机遇，大展宏图。感情生活丰富多彩，家庭和睦幸福。`
     ],
     'good': [
-      `${ganZhi}年运势不错，稳中有升，循序渐进`,
-      `流年${ganZhi}顺风顺水，小有收获，持续努力`,
-      `${ganZhi}年平顺安康，家庭和睦，事业稳定`
+      `${ganZhi}年（${animal}年）运势不错，天干${gan}属${ganElement}，地支${zhi}属${zhiElement}，五行流通顺畅。此年事业稳中有升，适合按计划推进各项工作。财运平稳增长，收入稳定。感情方面关系和谐，家庭幸福。健康状况良好，注意劳逸结合。`,
+      `流年${ganZhi}顺风顺水，${animal}年运势平稳向好。天干${gan}与地支${zhi}配合得当，做事顺心。工作中得到同事和领导的认可，有小幅度提升机会。理财方面宜稳健投资，避免冒险。感情稳定，与伴侣关系更加亲密。`,
+      `${ganZhi}年平顺安康，${animal}年诸事皆宜。五行${ganElement}${zhiElement}相生有情，运势平稳上升。事业上按部就班，积累经验，为未来发展打下基础。财运尚可，适合储蓄和长期投资。家庭和睦，生活幸福美满。`
     ],
     'normal': [
-      `${ganZhi}年运势平稳，波澜不惊，守成为主`,
-      `流年${ganZhi}平淡无奇，按部就班，不宜冒进`,
-      `${ganZhi}年中规中矩，稳扎稳打，积累经验`
+      `${ganZhi}年（${animal}年）运势平稳，天干${gan}属${ganElement}，地支${zhi}属${zhiElement}，五行相对平衡。此年宜守成为主，不宜冒进。事业上保持现状，稳扎稳打。财运一般，收支平衡。感情方面波澜不惊，维持现状。健康方面注意保养，预防为主。`,
+      `流年${ganZhi}平淡无奇，${animal}年运势中平。天干${gan}与地支${zhi}无明显生克，运势不温不火。工作中按部就班，不宜跳槽或转行。理财方面宜保守，避免大额支出。感情生活平淡，需要主动制造惊喜。`,
+      `${ganZhi}年中规中矩，${animal}年运势平稳。五行${ganElement}${zhiElement}势均力敌，无大起大落。事业上适合学习进修，提升自我。财运平平，不宜投机。感情方面需要多沟通，增进了解。健康方面注意规律作息。`
     ],
     'bad': [
-      `${ganZhi}年运势欠佳，谨慎行事，防范风险`,
-      `流年${ganZhi}多有阻碍，低调内敛，以守为攻`,
-      `${ganZhi}年困难重重，保持信心，等待时机`
+      `${ganZhi}年（${animal}年）运势欠佳，天干${gan}属${ganElement}，地支${zhi}属${zhiElement}，五行相克有碍。此年宜谨慎行事，防范风险。事业上可能遇到阻碍，需要耐心应对。财运不佳，避免大额投资和借贷。感情方面可能有波折，需要多包容理解。健康方面注意保养，定期体检。`,
+      `流年${ganZhi}多有阻碍，${animal}年运势低迷。天干${gan}与地支${zhi}相冲相克，诸事不顺。工作中可能遇到小人，需要低调内敛。理财方面宜保守，避免冒险投资。感情方面可能有误会，需要及时沟通。健康方面注意休息，避免过度劳累。`,
+      `${ganZhi}年困难重重，${animal}年需要谨慎。五行${ganElement}${zhiElement}相克不利，运势起伏不定。事业上可能面临变动，需要做好准备。财运欠佳，量入为出。感情方面可能有考验，需要相互信任。健康方面注意预防，加强锻炼。`
     ]
   };
 

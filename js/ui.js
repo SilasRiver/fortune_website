@@ -1,5 +1,5 @@
 /* ============================================
-   梅花易数算命网站 - 界面交互处理
+   梅花易数算命网站 - 界面交互处理（增强版）
    ============================================ */
 
 /**
@@ -116,6 +116,10 @@ class UIManager {
       const benGua64 = get64GuaInfo(guaResult.guaKey);
       const bianGua64 = get64GuaInfo(guaResult.bianGuaKey);
 
+      // 获取详细卦象信息
+      const benGuaDetail = GUA_64_DETAIL[guaResult.guaKey] || GUA_64_DETAIL['11'];
+      const bianGuaDetail = GUA_64_DETAIL[guaResult.bianGuaKey] || GUA_64_DETAIL['11'];
+
       // 获取性格分析
       const personality = getPersonalityAnalysis(guaResult.upperGua);
 
@@ -137,6 +141,8 @@ class UIManager {
         lowerGuaInfo,
         benGua64,
         bianGua64,
+        benGuaDetail,
+        bianGuaDetail,
         personality,
         advices,
         benGua: guaResult.upperGua
@@ -156,8 +162,8 @@ class UIManager {
    * 显示结果页面
    */
   showResult() {
-    // 更新用户信息
-    this.updateUserInfo();
+    // 更新四柱八字
+    this.updateBaZhuDisplay();
 
     // 更新卦象显示
     this.updateGuaDisplay();
@@ -171,11 +177,23 @@ class UIManager {
     // 更新运势分析
     this.updateFortuneDisplay();
 
+    // 更新幸运指南
+    this.updateLuckyDisplay();
+
     // 更新逐年运势
     this.updateYearlyFortuneDisplay();
 
+    // 更新婚姻配对
+    this.updateMarriageDisplay();
+
+    // 更新健康养生
+    this.updateHealthDisplay();
+
     // 更新开运建议
     this.updateAdviceDisplay();
+
+    // 更新用户信息
+    this.updateUserInfo();
 
     // 切换页面
     this.inputSection.style.display = 'none';
@@ -214,15 +232,58 @@ class UIManager {
   }
 
   /**
+   * 更新四柱八字显示
+   */
+  updateBaZhuDisplay() {
+    const { wuXingResult } = this.currentData;
+
+    // 年柱
+    const yearGanzhi = document.getElementById('year-ganzhi');
+    const yearElement = document.getElementById('year-element');
+    if (yearGanzhi) yearGanzhi.textContent = wuXingResult.yearGanZhi.ganZhi;
+    if (yearElement) yearElement.textContent = TIAN_GAN_DETAIL[wuXingResult.yearGanZhi.gan].element;
+
+    // 月柱
+    const monthGanzhi = document.getElementById('month-ganzhi');
+    const monthElement = document.getElementById('month-element');
+    if (monthGanzhi) monthGanzhi.textContent = wuXingResult.monthGanZhi.ganZhi;
+    if (monthElement) monthElement.textContent = TIAN_GAN_DETAIL[wuXingResult.monthGanZhi.gan].element;
+
+    // 日柱
+    const dayGanzhi = document.getElementById('day-ganzhi');
+    const dayElement = document.getElementById('day-element');
+    if (dayGanzhi) dayGanzhi.textContent = wuXingResult.dayGanZhi.ganZhi;
+    if (dayElement) dayElement.textContent = TIAN_GAN_DETAIL[wuXingResult.dayGanZhi.gan].element;
+
+    // 时柱
+    const hourGanzhi = document.getElementById('hour-ganzhi');
+    const hourElement = document.getElementById('hour-element');
+    if (hourGanzhi) hourGanzhi.textContent = wuXingResult.hourGanZhi.ganZhi;
+    if (hourElement) hourElement.textContent = TIAN_GAN_DETAIL[wuXingResult.hourGanZhi.gan].element;
+
+    // 纳音
+    const nayinContent = document.getElementById('nayin-content');
+    if (nayinContent) {
+      const yearNayin = NA_YIN[wuXingResult.yearGanZhi.ganZhi] || '未知';
+      const dayNayin = NA_YIN[wuXingResult.dayGanZhi.ganZhi] || '未知';
+      nayinContent.innerHTML = `
+        <p><strong>年柱纳音：</strong>${yearNayin}</p>
+        <p><strong>日柱纳音：</strong>${dayNayin}</p>
+      `;
+    }
+  }
+
+  /**
    * 更新卦象显示
    */
   updateGuaDisplay() {
-    const { guaResult, upperGuaInfo, lowerGuaInfo, benGua64, bianGua64 } = this.currentData;
+    const { guaResult, upperGuaInfo, lowerGuaInfo, benGua64, bianGua64, benGuaDetail, bianGuaDetail } = this.currentData;
 
     // 本命卦
     const benGuaSymbol = document.getElementById('ben-gua');
     const benGuaName = document.getElementById('ben-gua-name');
-    const benGuaDesc = document.getElementById('ben-gua-desc');
+    const benGuaCi = document.getElementById('ben-gua-ci');
+    const benGuaXiang = document.getElementById('ben-gua-xiang');
 
     if (benGuaSymbol) {
       benGuaSymbol.innerHTML = `
@@ -232,7 +293,8 @@ class UIManager {
       `;
     }
     if (benGuaName) benGuaName.textContent = benGua64.name;
-    if (benGuaDesc) benGuaDesc.textContent = benGua64.description;
+    if (benGuaCi) benGuaCi.textContent = benGuaDetail.guaCi;
+    if (benGuaXiang) benGuaXiang.textContent = benGuaDetail.xiangCi;
 
     // 动爻
     const movingLine = document.getElementById('moving-line');
@@ -248,7 +310,8 @@ class UIManager {
     // 变卦
     const bianGuaSymbol = document.getElementById('bian-gua');
     const bianGuaName = document.getElementById('bian-gua-name');
-    const bianGuaDesc = document.getElementById('bian-gua-desc');
+    const bianGuaCi = document.getElementById('bian-gua-ci');
+    const bianGuaXiang = document.getElementById('bian-gua-xiang');
 
     if (bianGuaSymbol) {
       bianGuaSymbol.innerHTML = `
@@ -258,7 +321,22 @@ class UIManager {
       `;
     }
     if (bianGuaName) bianGuaName.textContent = bianGua64.name;
-    if (bianGuaDesc) bianGuaDesc.textContent = bianGua64.description;
+    if (bianGuaCi) bianGuaCi.textContent = bianGuaDetail.guaCi;
+    if (bianGuaXiang) bianGuaXiang.textContent = bianGuaDetail.xiangCi;
+
+    // 卦象详情
+    const guaDetail = document.getElementById('gua-detail');
+    if (guaDetail) {
+      guaDetail.innerHTML = `
+        <h4>卦象详解</h4>
+        <p><strong>卦辞：</strong>${benGuaDetail.guaCi}</p>
+        <p><strong>彖辞：</strong>${benGuaDetail.tuanCi}</p>
+        <p><strong>象辞：</strong>${benGuaDetail.xiangCi}</p>
+        <p><strong>卦象性质：</strong>${benGuaDetail.nature}</p>
+        <p><strong>对应方位：</strong>${benGuaDetail.direction}</p>
+        <p><strong>对应季节：</strong>${benGuaDetail.season}</p>
+      `;
+    }
   }
 
   /**
@@ -318,7 +396,7 @@ class UIManager {
    * 更新五行显示
    */
   updateWuXingDisplay() {
-    const { wuXingResult, wuXingAnalysis } = this.currentData;
+    const { wuXingResult, wuXingAnalysis, benGuaDetail } = this.currentData;
 
     // 绘制五行图表
     this.wuxingChart.draw(wuXingResult.wuXingCount);
@@ -363,13 +441,32 @@ class UIManager {
 
       analysisContainer.innerHTML = analysisText || '<p>五行相对平衡</p>';
     }
+
+    // 更新五行建议
+    const wuxingAdvice = document.getElementById('wuxing-advice');
+    if (wuxingAdvice) {
+      const mainElement = benGuaDetail.element;
+      const elementInfo = WUXING_PROPERTIES[mainElement];
+
+      wuxingAdvice.innerHTML = `
+        <h4>五行养生建议</h4>
+        <p><strong>您的本命卦五行属${mainElement}，${WUXING_RELATIONS[mainElement].shengBy}生${mainElement}，${mainElement}生${WUXING_RELATIONS[mainElement].sheng}。</strong></p>
+        <p>• 方位：宜往${elementInfo.direction}方发展</p>
+        <p>• 颜色：多穿${elementInfo.color.join('、')}系衣物</p>
+        <p>• 数字：幸运数字为${elementInfo.number.join('、')}</p>
+        <p>• 季节：${elementInfo.season}季运势较旺</p>
+        <p>• 口味：适当食用${elementInfo.taste}味食物</p>
+        <p>• 脏腑：注意保养${elementInfo.organ}</p>
+      `;
+    }
   }
 
   /**
    * 更新性格分析显示
    */
   updatePersonalityDisplay() {
-    const { personality } = this.currentData;
+    const { benGuaDetail } = this.currentData;
+    const personality = benGuaDetail.personality;
     const container = document.getElementById('personality-content');
 
     if (container) {
@@ -383,16 +480,12 @@ class UIManager {
           <p>${personality.weaknesses.join('、')}</p>
         </div>
         <div class="personality-card">
-          <h4>💼 事业建议</h4>
-          <p>${personality.career}</p>
+          <h4>🎭 气质特点</h4>
+          <p>${personality.temperament}</p>
         </div>
         <div class="personality-card">
-          <h4>💕 感情建议</h4>
-          <p>${personality.love}</p>
-        </div>
-        <div class="personality-card">
-          <h4>🏥 健康提醒</h4>
-          <p>${personality.health}</p>
+          <h4>💫 人生追求</h4>
+          <p>${personality.ideal}</p>
         </div>
       `;
     }
@@ -403,6 +496,39 @@ class UIManager {
    */
   updateFortuneDisplay() {
     this.fortuneAnalyzer.init(this.currentData);
+  }
+
+  /**
+   * 更新幸运指南显示
+   */
+  updateLuckyDisplay() {
+    const { benGuaDetail } = this.currentData;
+    const mainElement = benGuaDetail.element;
+    const elementInfo = WUXING_PROPERTIES[mainElement];
+
+    // 吉方
+    const luckyDirection = document.getElementById('lucky-direction');
+    if (luckyDirection) {
+      luckyDirection.textContent = elementInfo.direction;
+    }
+
+    // 吉数
+    const luckyNumber = document.getElementById('lucky-number');
+    if (luckyNumber) {
+      luckyNumber.textContent = elementInfo.number.join('、');
+    }
+
+    // 吉色
+    const luckyColor = document.getElementById('lucky-color');
+    if (luckyColor) {
+      luckyColor.textContent = elementInfo.color[0];
+    }
+
+    // 吉味
+    const luckyTaste = document.getElementById('lucky-taste');
+    if (luckyTaste) {
+      luckyTaste.textContent = elementInfo.taste;
+    }
   }
 
   /**
@@ -425,11 +551,78 @@ class UIManager {
 
       detailsContainer.innerHTML = filteredFortune.map(item => `
         <div class="yearly-card year-${item.level}">
-          <div class="yearly-year">${item.year}年</div>
+          <div class="yearly-year">
+            <span>${item.year}年</span>
+            <span class="yearly-ganzhi">${item.ganZhi}年</span>
+          </div>
           <span class="yearly-level ${item.level}">${this.getFortuneLevelText(item.level)}</span>
           <div class="yearly-desc">${item.description}</div>
         </div>
       `).join('');
+    }
+  }
+
+  /**
+   * 更新婚姻配对显示
+   */
+  updateMarriageDisplay() {
+    const { benGuaDetail, benGua } = this.currentData;
+    const container = document.getElementById('marriage-content');
+
+    if (container) {
+      const bestMatch = benGuaDetail.love.bestMatch || [];
+      const worstMatch = benGuaDetail.love.worstMatch || [];
+
+      const bestMatchNames = bestMatch.map(num => GUA_DATA[num] ? GUA_DATA[num].name + '卦' : '').filter(Boolean);
+      const worstMatchNames = worstMatch.map(num => GUA_DATA[num] ? GUA_DATA[num].name + '卦' : '').filter(Boolean);
+
+      container.innerHTML = `
+        <div class="marriage-card">
+          <h4>💕 感情特点</h4>
+          <p>${benGuaDetail.love.description}</p>
+        </div>
+        <div class="marriage-card">
+          <h4>💑 最佳配对</h4>
+          <p>${bestMatchNames.length > 0 ? bestMatchNames.map(name => `<span class="match-item good">${name}</span>`).join('') : '暂无数据'}</p>
+          <p style="margin-top: 10px; font-size: 0.9rem;">${benGuaDetail.love.advice}</p>
+        </div>
+        <div class="marriage-card">
+          <h4>⚠️ 需要注意</h4>
+          <p>${worstMatchNames.length > 0 ? worstMatchNames.map(name => `<span class="match-item bad">${name}</span>`).join('') : '暂无数据'}</p>
+          <p style="margin-top: 10px; font-size: 0.9rem;">与这些卦象的人相处需要更多包容和理解</p>
+        </div>
+      `;
+    }
+  }
+
+  /**
+   * 更新健康养生显示
+   */
+  updateHealthDisplay() {
+    const { benGuaDetail } = this.currentData;
+    const container = document.getElementById('health-content');
+
+    if (container) {
+      container.innerHTML = `
+        <div class="health-card">
+          <h4>🏥 健康概况</h4>
+          <p>${benGuaDetail.health.description}</p>
+        </div>
+        <div class="health-card">
+          <h4>⚠️ 薄弱部位</h4>
+          <ul>
+            ${benGuaDetail.health.weakParts.map(part => `<li>${part}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="health-card">
+          <h4>💪 养生建议</h4>
+          <p>${benGuaDetail.health.advice}</p>
+        </div>
+        <div class="health-card">
+          <h4>🍽️ 饮食建议</h4>
+          <p>根据五行属性，建议多食用${WUXING_PROPERTIES[benGuaDetail.element].taste}味食物，有助于补益${benGuaDetail.element}行能量。</p>
+        </div>
+      `;
     }
   }
 
@@ -616,7 +809,7 @@ class UIManager {
    * 添加入场动画
    */
   addEntryAnimations() {
-    const sections = this.resultSection.querySelectorAll('.gua-section, .wuxing-section, .personality-section, .fortune-section, .yearly-fortune-section, .advice-section');
+    const sections = this.resultSection.querySelectorAll('.section-card');
 
     sections.forEach((section, index) => {
       section.style.opacity = '0';
